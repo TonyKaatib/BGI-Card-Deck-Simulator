@@ -163,7 +163,7 @@ void DrawSuitSymbol(int suit, int x, int y, int size) {
 }
 
 void DrawInsertionMarker(int i_index){
-	int x = CARD_X0 + (CARD_STEP + 1) + i_index;
+	int x = CARD_X0 + (CARD_STEP + 1) * i_index;
 	setcolor(YELLOW);
 	setlinestyle(SOLID_LINE, 0, THICK_WIDTH);
 	line(x, 205, x, 395);

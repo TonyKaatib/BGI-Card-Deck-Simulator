@@ -109,9 +109,6 @@ int main(){
 				frame = true;
 				}
 			}
-			if (pos >= 53){
-				pos = 1;
-		}
 		
 		if (keyPressedOnce(VK_LBUTTON, left_mouse_latch)){
 			int clicked_index = cardatpoint(mouse.x, mouse.y, card_selected, move_from_index);
@@ -141,6 +138,10 @@ int main(){
 				i_index = pos;
 			}
 			frame = true;
+		}
+		
+		if (pos >= 53){
+			pos = 1;
 		}
 		
 		if (pos < 0){
