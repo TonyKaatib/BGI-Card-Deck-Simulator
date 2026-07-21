@@ -65,4 +65,25 @@ void setCardFace(vector<Card>& deck, int i, bool face_up){
 	deck[i].face_up = face_up;
 }
 
+void flipCardFace(vector<Card>& deck, int i){
+	deck[i].face_up = !deck[i].face_up;
+}
+
+void moveCard(vector<Card>& deck, int l_index, int i_index){
+	if (l_index < 0 || l_index >= (int)deck.size()) return;
+	if (i_index < 0 ) i_index = 0;
+	if (i_index > (int)deck.size()){
+		i_index = deck.size();
+	}
+	
+	Card new_position = deck[l_index];
+	deck.erase(deck.begin() + l_index);
+	
+	if (i_index > l_index){
+		i_index--;
+	} 
+	
+	deck.insert(deck.begin() + i_index, new_position);
+}
+
 #endif // !CARD_HPP

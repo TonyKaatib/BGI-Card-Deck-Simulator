@@ -7,68 +7,68 @@
 #include <graphics.h>
 
 static const int CARD_X0 = 20;
-static const int CARD_STEP = 16;
+static const int CARD_STEP = 22;
 
-void DrawCardShapeAtX(int x) {
+void DrawCardShapeAtX(int x, int y_offset = 0) {
     int cardpoly[32];
 
-    cardpoly[0] = x;      cardpoly[1] = 380;
-    cardpoly[2] = x;      cardpoly[3] = 220;
-    cardpoly[4] = x + 1;  cardpoly[5] = 219;
-    cardpoly[6] = x + 2;  cardpoly[7] = 218;
-    cardpoly[8] = x + 3;  cardpoly[9] = 217;
-    cardpoly[10] = x + 103; cardpoly[11] = 217;
-    cardpoly[12] = x + 104; cardpoly[13] = 218;
-    cardpoly[14] = x + 105; cardpoly[15] = 219;
-    cardpoly[16] = x + 106; cardpoly[17] = 220;
-    cardpoly[18] = x + 106; cardpoly[19] = 380;
-    cardpoly[20] = x + 105; cardpoly[21] = 381;
-    cardpoly[22] = x + 104; cardpoly[23] = 382;
-    cardpoly[24] = x + 103; cardpoly[25] = 383;
-    cardpoly[26] = x + 3;   cardpoly[27] = 383;
-    cardpoly[28] = x + 2;   cardpoly[29] = 382;
-    cardpoly[30] = x + 1;   cardpoly[31] = 381;
+    cardpoly[0] = x;      cardpoly[1] = 380 + y_offset;
+    cardpoly[2] = x;      cardpoly[3] = 220 + y_offset;
+    cardpoly[4] = x + 1;  cardpoly[5] = 219 + y_offset;
+    cardpoly[6] = x + 2;  cardpoly[7] = 218 + y_offset;
+    cardpoly[8] = x + 3;  cardpoly[9] = 217 + y_offset;
+    cardpoly[10] = x + 103; cardpoly[11] = 217 + y_offset;
+    cardpoly[12] = x + 104; cardpoly[13] = 218 + y_offset;
+    cardpoly[14] = x + 105; cardpoly[15] = 219 + y_offset;
+    cardpoly[16] = x + 106; cardpoly[17] = 220 + y_offset;
+    cardpoly[18] = x + 106; cardpoly[19] = 380 + y_offset;
+    cardpoly[20] = x + 105; cardpoly[21] = 381 + y_offset;
+    cardpoly[22] = x + 104; cardpoly[23] = 382 + y_offset;
+    cardpoly[24] = x + 103; cardpoly[25] = 383 + y_offset;
+    cardpoly[26] = x + 3;   cardpoly[27] = 383 + y_offset;
+    cardpoly[28] = x + 2;   cardpoly[29] = 382 + y_offset;
+    cardpoly[30] = x + 1;   cardpoly[31] = 381 + y_offset;
 
     fillpoly(16, cardpoly);
 }
 
-void DrawCardOutlineAtX(int x) {
+void DrawCardOutlineAtX(int x, int y_offset = 0) {
     int cardpoly[32];
 
-    cardpoly[0] = x;      cardpoly[1] = 380;
-    cardpoly[2] = x;      cardpoly[3] = 220;
-    cardpoly[4] = x + 1;  cardpoly[5] = 219;
-    cardpoly[6] = x + 2;  cardpoly[7] = 218;
-    cardpoly[8] = x + 3;  cardpoly[9] = 217;
-    cardpoly[10] = x + 103; cardpoly[11] = 217;
-    cardpoly[12] = x + 104; cardpoly[13] = 218;
-    cardpoly[14] = x + 105; cardpoly[15] = 219;
-    cardpoly[16] = x + 106; cardpoly[17] = 220;
-    cardpoly[18] = x + 106; cardpoly[19] = 380;
-    cardpoly[20] = x + 105; cardpoly[21] = 381;
-    cardpoly[22] = x + 104; cardpoly[23] = 382;
-    cardpoly[24] = x + 103; cardpoly[25] = 383;
-    cardpoly[26] = x + 3;   cardpoly[27] = 383;
-    cardpoly[28] = x + 2;   cardpoly[29] = 382;
-    cardpoly[30] = x + 1;   cardpoly[31] = 381;
+    cardpoly[0] = x;      cardpoly[1] = 380 + y_offset;
+    cardpoly[2] = x;      cardpoly[3] = 220 + y_offset;
+    cardpoly[4] = x + 1;  cardpoly[5] = 219 + y_offset;
+    cardpoly[6] = x + 2;  cardpoly[7] = 218 + y_offset;
+    cardpoly[8] = x + 3;  cardpoly[9] = 217 + y_offset;
+    cardpoly[10] = x + 103; cardpoly[11] = 217 + y_offset;
+    cardpoly[12] = x + 104; cardpoly[13] = 218 + y_offset;
+    cardpoly[14] = x + 105; cardpoly[15] = 219 + y_offset;
+    cardpoly[16] = x + 106; cardpoly[17] = 220 + y_offset;
+    cardpoly[18] = x + 106; cardpoly[19] = 380 + y_offset;
+    cardpoly[20] = x + 105; cardpoly[21] = 381 + y_offset;
+    cardpoly[22] = x + 104; cardpoly[23] = 382 + y_offset;
+    cardpoly[24] = x + 103; cardpoly[25] = 383 + y_offset;
+    cardpoly[26] = x + 3;   cardpoly[27] = 383 + y_offset;
+    cardpoly[28] = x + 2;   cardpoly[29] = 382 + y_offset;
+    cardpoly[30] = x + 1;   cardpoly[31] = 381 + y_offset;
 
     drawpoly(16, cardpoly);
 }
 
-void DrawCardBackAtX(int x) {
+void DrawCardBackAtX(int x, int y_offset = 0) {
     setbkcolor(RED);
     setfillstyle(XHATCH_FILL, WHITE);
     setcolor(WHITE);
-    DrawCardShapeAtX(x);
+    DrawCardShapeAtX(x, y_offset);
     setfillstyle(SOLID_FILL, BLACK);
     setbkcolor(BLACK);
 }
 
-void DrawCardFrontAtX(int x) {
+void DrawCardFrontAtX(int x, int y_offset = 0) {
     setbkcolor(BLUE);
     setfillstyle(SOLID_FILL, WHITE);
     setcolor(WHITE);
-    DrawCardShapeAtX(x);
+    DrawCardShapeAtX(x, y_offset);
     setfillstyle(SOLID_FILL, BLACK);
     setbkcolor(BLACK);
     setcolor(RED);
@@ -123,7 +123,7 @@ void DrawRankText(int rank, int x, int y) {
     else sprintf(txt, "%s", rankText(rank));
 
     setbkcolor(WHITE);
-    outtextxy(x, y, txt);
+    outtextxy(x + 1, y, txt);
 }
 
 void DrawHearts(int x, int y, int s) {
@@ -162,7 +162,17 @@ void DrawSuitSymbol(int suit, int x, int y, int size) {
     if (suit == 4) DrawSpades(x, y, size);
 }
 
-void DrawCard(int n, int rank, int suit, int face_up) {
+void DrawInsertionMarker(int i_index){
+	int x = CARD_X0 + (CARD_STEP + 1) + i_index;
+	setcolor(YELLOW);
+	setlinestyle(SOLID_LINE, 0, THICK_WIDTH);
+	line(x, 205, x, 395);
+	line(x - 5, 205, x + 5, 205);
+	line(x - 5, 395, x + 5, 395);
+	setlinestyle(SOLID_LINE, 0, NORM_WIDTH);
+}
+
+void DrawCard(int n, int rank, int suit, int face_up, bool selected = false, int y_offset = 0) {
     int x = n + CARD_X0 + CARD_STEP * n;
 
 	if(face_up == 1){
@@ -176,6 +186,13 @@ void DrawCard(int n, int rank, int suit, int face_up) {
 	    DrawSuitSymbol(suit, x + 22, 236, 8);
 	    DrawSuitSymbol(suit, x + 53, 300, 24);
 	} else DrawCardBackAtX(x);
+	
+	if (selected) {
+	    setcolor(YELLOW);
+	    setlinestyle(SOLID_LINE, 0, THICK_WIDTH);
+	    DrawCardOutlineAtX(x, y_offset);
+	    setlinestyle(SOLID_LINE, 0, NORM_WIDTH);
+	}
 }
 
 void DrawDeck(const vector<Card>& h) {
@@ -184,4 +201,17 @@ void DrawDeck(const vector<Card>& h) {
     }
 }
 
+void DrawDeck(const vector<Card>& h, int s_index) {
+    for (int i = 0; i < 52; i++) {
+        DrawCard(i, h[i].rank, h[i].suit, h[i].face_up, i == s_index);
+    }
+}
+
+void DrawDeckControlled(const vector<Card>& h, int s_index, int i_index) {
+    for (int i = 0; i < 52; i++) {
+    	int y_offset = (i == s_index) ? -36 : 0;
+        DrawCard(i, h[i].rank, h[i].suit, h[i].face_up, i == s_index, y_offset);
+    }
+    DrawInsertionMarker(i_index);
+}
 #endif // !GRAPHICS_HPP
