@@ -71,7 +71,7 @@ void flipCardFace(vector<Card>& deck, int i){
 
 void moveCard(vector<Card>& deck, int l_index, int i_index){
 	if (l_index < 0 || l_index >= (int)deck.size()) return;
-	if (i_index < 0 ) i_index = 0;
+	if (i_index < 0) i_index = 0;
 	if (i_index > (int)deck.size()){
 		i_index = deck.size();
 	}

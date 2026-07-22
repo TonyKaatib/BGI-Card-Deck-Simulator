@@ -72,7 +72,7 @@ void DrawCardFrontAtX(int x, int y_offset = 0) {
     setfillstyle(SOLID_FILL, BLACK);
     setbkcolor(BLACK);
     setcolor(RED);
-    DrawCardOutlineAtX(x);
+    DrawCardOutlineAtX(x, y_offset);
 }
 
 void DrawA(int x, int y, int s) {
@@ -176,16 +176,16 @@ void DrawCard(int n, int rank, int suit, int face_up, bool selected = false, int
     int x = n + CARD_X0 + CARD_STEP * n;
 
 	if(face_up == 1){
-		DrawCardFrontAtX(x);
+		DrawCardFrontAtX(x, y_offset);
 		
 		int color = isRedSuit(suit) ? RED : BLACK;
 	    setcolor(color);
 	    setfillstyle(SOLID_FILL, color);
 	
-	    DrawRankText(rank, x + 8, 224);
-	    DrawSuitSymbol(suit, x + 22, 236, 8);
-	    DrawSuitSymbol(suit, x + 53, 300, 24);
-	} else DrawCardBackAtX(x);
+	    DrawRankText(rank, x + 8, 224 + y_offset);
+	    DrawSuitSymbol(suit, x + 22, 236 + y_offset, 8);
+	    DrawSuitSymbol(suit, x + 53, 300 + y_offset, 24);
+	} else DrawCardBackAtX(x, y_offset);
 	
 	if (selected) {
 	    setcolor(YELLOW);
@@ -214,4 +214,42 @@ void DrawDeckControlled(const vector<Card>& h, int s_index, int i_index) {
     }
     DrawInsertionMarker(i_index);
 }
+
+//-Text-//
+
+char arrow[2] = "V";
+char selection[18] = "Selected card: ";
+
+int pos = 1;
+bool in_selection_range(){
+	return pos >= 1 && pos <= 52;
+}
+
+void displayinfo(bool moving_card, int insert_index){
+	char pos_text[80];
+	if (moving_card) {
+    	sprintf(pos_text, "Position: %d  Insert space: %d", pos, insert_index);
+	} else if (in_selection_range()) {
+    	sprintf(pos_text, "Position: %d", pos);
+	} else {
+    	sprintf(pos_text, "Position: none");
+	}
+    setbkcolor(GREEN);
+    setcolor(WHITE);
+    outtextxy(getmaxx() / 2, 128, pos_text);
+}
+
+void displaycardname(const Card_Deck& deck){
+	char card_text[80];
+	if (in_selection_range()) {
+		int selected_index = pos - 1;
+		sprintf(card_text, "Card: %s", cardToString(deck[selected_index]).c_str());
+	} else {
+		sprintf(card_text, "Card: none");
+	}
+	setbkcolor(GREEN);
+	setcolor(WHITE);
+	outtextxy(getmaxx() / 2, 158, card_text);
+}
+
 #endif // !GRAPHICS_HPP

@@ -1,10 +1,10 @@
 [Editors]
 Order=0,2,3
-Focused=0
+Focused=2
 [Editor_0]
-CursorCol=5
-CursorRow=124
-TopLine=107
+CursorCol=3
+CursorRow=143
+TopLine=29
 LeftChar=1
 [Editor_1]
 CursorCol=1
@@ -12,9 +12,9 @@ CursorRow=72
 TopLine=41
 LeftChar=1
 [Editor_2]
-CursorCol=25
-CursorRow=165
-TopLine=142
+CursorCol=1
+CursorRow=174
+TopLine=145
 LeftChar=1
 [Editor_3]
 CursorCol=1

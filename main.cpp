@@ -5,7 +5,6 @@
 #include <conio.h>
 
 static int program = 1;
-int pos = 1;
 
 static bool space_latch = true;
 static bool right_latch = true;
@@ -14,17 +13,13 @@ static bool f_latch = true;
 static bool left_mouse_latch = true;
 static bool right_mouse_latch = true;
 
-bool in_selection_range(){
-	return pos >= 1 && pos <= 52;
-}
-
 int cardx(int index){
 	return CARD_X0 + (CARD_STEP + 1) * index;
 }
 
 int cardatpoint(int x, int y, bool control_card, int control_index){
 	for (int i = 51; i >= 0; i--){
-		int y_offset = (control_card && i == control_index) ? 36 : 0;
+		int y_offset = (control_card && i == control_index) ? -36 : 0;
 		int left = cardx(i);
 		int right = left + 106;
 		int top = 217 + y_offset;
@@ -165,6 +160,8 @@ int main(){
 			} else {
 				DrawDeck(deck_52, in_selection_range() ? pos - 1 : 1);
 			}
+			displayinfo(card_selected, i_index);
+			displaycardname(deck_52);
 			presentframe(page);
 			frame = false;
 		}
