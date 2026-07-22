@@ -10,6 +10,11 @@ static bool space_latch = true;
 static bool right_latch = true;
 static bool left_latch = true;
 static bool f_latch = true;
+static bool s_latch = true;
+static bool r_latch = true;
+static bool z_latch = true;
+static bool x_latch = true;
+static bool c_latch = true;
 static bool left_mouse_latch = true;
 static bool right_mouse_latch = true;
 
@@ -78,6 +83,7 @@ void presentframe(int& page) {
 
 int main(){
 	Card_Deck deck_52 = createStandardDeck();
+	srand((unsigned int)time(NULL));
 	initwindow(1324, 668, "Card Deck Simulator");
 	
 	int page = 0;
@@ -117,11 +123,60 @@ int main(){
 			frame = true;
 		}
 		
+		if (keyPressedOnce(VK_RBUTTON, right_mouse_latch)){
+			if (card_selected) {
+				moveCard(deck_52, move_from_index, i_index);
+				pos = 0;
+				card_selected = false;
+			} else if (in_selection_range()) {
+				card_selected = true;
+				move_from_index = pos - 1;
+				i_index = insertspaceatx(mouse.x);
+			}
+
+			frame = true;
+		}
+		
 		if (in_selection_range() && keyPressedOnce('F', f_latch)){
 			flipcard(deck_52);
 			frame = true;
 		}
 
+		if (keyPressedOnce('S', s_latch)){
+			random_shuffle(deck_52.begin(), deck_52.end());
+			pos = 0;
+			card_selected = false;
+			frame = true;
+		}
+
+		if (keyPressedOnce('R', r_latch)){
+			deck_52 = createStandardDeck();
+			pos = 0;
+			card_selected = false;
+			frame = true;
+		}
+		
+		if (keyPressedOnce('Z', z_latch)){
+			riffleShuffleDeck(deck_52, true);
+			pos = 0;
+			card_selected = false;
+			frame = true;
+		}
+
+		if (keyPressedOnce('X', x_latch)){
+			riffleShuffleDeck(deck_52, false);
+			pos = 0;
+			card_selected = false;
+			frame = true;
+		}
+
+		if (keyPressedOnce('C', c_latch)){
+			riffleShuffleDeck(deck_52, rand() % 2 == 0);
+			pos = 0;
+			card_selected = false;
+			frame = true;
+		}
+		
 		if (in_selection_range() && keyPressedOnce(VK_SPACE, space_latch)){
 			if (card_selected) {
 				moveCard(deck_52, move_from_index, i_index);
@@ -160,7 +215,12 @@ int main(){
 			} else {
 				DrawDeck(deck_52, in_selection_range() ? pos - 1 : 1);
 			}
+			displayselection(card_selected, i_index);
+			//
 			displayinfo(card_selected, i_index);
+			displaykeycontrol1();
+			displaykeycontrol2();
+			displaymousecontrol();
 			displaycardname(deck_52);
 			presentframe(page);
 			frame = false;

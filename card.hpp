@@ -6,6 +6,7 @@
 #include <iostream>
 #include <algorithm>
 #include <vector>
+#include <ctime>
 
 using namespace std;
 
@@ -86,4 +87,32 @@ void moveCard(vector<Card>& deck, int l_index, int i_index){
 	deck.insert(deck.begin() + i_index, new_position);
 }
 
+void shuffleDeck(vector<Card>& deck){
+	static bool rand = false;
+	
+	if(!rand){
+		srand((unsigned int)time(NULL));
+		rand = true;
+	}
+	
+	random_shuffle(deck.begin(), deck.end());
+}
+
+void riffleShuffleDeck(Card_Deck& deck, bool start_left){
+	int half = deck.size() / 2;
+	Card_Deck shuffled;
+	shuffled.reserve(deck.size());
+
+	for (int i = 0; i < half; i++) {
+		if (start_left) {
+			shuffled.push_back(deck[i]);
+			shuffled.push_back(deck[i + half]);
+		} else {
+			shuffled.push_back(deck[i + half]);
+			shuffled.push_back(deck[i]);
+		}
+	}
+
+	deck = shuffled;
+}
 #endif // !CARD_HPP

@@ -252,4 +252,45 @@ void displaycardname(const Card_Deck& deck){
 	outtextxy(getmaxx() / 2, 158, card_text);
 }
 
+void displayselection(bool card_selected, int i_index){
+	if (!in_selection_range()) {
+		return;
+	}
+
+	int x = CARD_X0 + (CARD_STEP + 1) * (pos - 1);
+	int y = 194;
+	
+	setbkcolor(GREEN);
+	setcolor(WHITE);
+
+	if (card_selected) {
+		x = CARD_X0 + (CARD_STEP + 1) * i_index;
+		y = 190;
+		settextjustify(CENTER_TEXT, TOP_TEXT);
+		outtextxy(x, y, arrow);
+	} else {
+		settextjustify(LEFT_TEXT, TOP_TEXT);
+		outtextxy(x + 7, y, arrow);
+	}
+	settextjustify(CENTER_TEXT, TOP_TEXT);	
+}
+
+void displaykeycontrol1(){
+	char key_controls[200] = "SPACE - Select/Insert card | S - Random Shuffle | R - Reset";
+	settextjustify(LEFT_TEXT, TOP_TEXT);
+	outtextxy(20, 450, key_controls);
+}
+
+void displaykeycontrol2(){
+	char key_controls[200] = "Z - Left Hand Riffle Shuffle | X - Right Hand Riffle Shuffle | C - Random Riffle Shuffle";
+	settextjustify(LEFT_TEXT, TOP_TEXT);
+	outtextxy(20, 470, key_controls);
+}
+
+
+void displaymousecontrol(){
+	char mouse_controls[200] = "LB - Select card | RB - Insert card";
+	settextjustify(RIGHT_TEXT, TOP_TEXT);
+	outtextxy(getmaxx() - 20, 450, mouse_controls);
+}
 #endif // !GRAPHICS_HPP
