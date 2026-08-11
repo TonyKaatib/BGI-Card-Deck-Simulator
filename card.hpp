@@ -87,6 +87,43 @@ void moveCard(vector<Card>& deck, int l_index, int i_index){
 	deck.insert(deck.begin() + i_index, new_position);
 }
 
+int moveCardRange(vector<Card>& deck, int s_index, int l_index, int i_index){
+	if (s_index < 0 || l_index >= (int)deck.size() || s_index > l_index){
+		return s_index;
+	}
+	
+	if (i_index < 0){
+		i_index = 0;
+	}
+	
+	if (i_index > (int)deck.size()){
+		i_index = deck.size();
+	}
+	
+	if (i_index >= s_index && i_index <= l_index + 1) {
+		return s_index;
+	}
+	
+	int range_size = l_index - s_index + 1;
+	Card_Deck selection(deck.begin() + s_index, deck.begin() + l_index + 1);
+	deck.erase(deck.begin() + s_index, deck.begin() + l_index + 1);
+	
+	if (i_index > l_index) {
+		i_index -= range_size;
+	}
+	
+	if (i_index < 0) {
+		i_index = 0;
+	}
+	
+	if (i_index > (int)deck.size()){
+		i_index = deck.size();
+	}
+	
+	deck.insert(deck.begin() + i_index, selection.begin(), selection.end());
+	return i_index;
+}
+
 void shuffleDeck(vector<Card>& deck){
 	static bool rand = false;
 	

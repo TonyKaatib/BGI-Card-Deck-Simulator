@@ -207,10 +207,24 @@ void DrawDeck(const vector<Card>& h, int s_index) {
     }
 }
 
+void DrawDeck(const vector<Card>& h, int s_index, int l_index) {
+    for (int i = 0; i < 52; i++) {
+        DrawCard(i, h[i].rank, h[i].suit, h[i].face_up, i >= s_index && i <= l_index);
+    }
+}
+
 void DrawDeckControlled(const vector<Card>& h, int s_index, int i_index) {
     for (int i = 0; i < 52; i++) {
     	int y_offset = (i == s_index) ? -36 : 0;
         DrawCard(i, h[i].rank, h[i].suit, h[i].face_up, i == s_index, y_offset);
+    }
+    DrawInsertionMarker(i_index);
+}
+
+void DrawDeckControlled(const vector<Card>& h, int s_index, int l_index, int i_index) {
+    for (int i = 0; i < 52; i++) {
+    	int y_offset = (i >= s_index && i <= l_index) ? -36 : 0;
+        DrawCard(i, h[i].rank, h[i].suit, h[i].face_up, i >= s_index && i <= l_index, y_offset);
     }
     DrawInsertionMarker(i_index);
 }
@@ -225,23 +239,27 @@ bool in_selection_range(){
 	return pos >= 1 && pos <= 52;
 }
 
-void displayinfo(bool moving_card, int insert_index){
+void displayinfo(bool moving_card, int first_index, int last_index, int insert_index){
 	char pos_text[80];
 	if (moving_card) {
-    	sprintf(pos_text, "Position: %d  Insert space: %d", pos, insert_index);
-	} else if (in_selection_range()) {
-    	sprintf(pos_text, "Position: %d", pos);
-	} else {
-    	sprintf(pos_text, "Position: none");
-	}
+	    	sprintf(pos_text, "Selection: %d-%d  Insert space: %d", first_index + 1, last_index + 1, insert_index);
+		} else if (first_index != last_index) {
+	    	sprintf(pos_text, "Selection: %d-%d", first_index + 1, last_index + 1);
+		} else if (in_selection_range()) {
+	    	sprintf(pos_text, "Position: %d", pos);
+		} else {
+	    	sprintf(pos_text, "Position: none");
+		}
     setbkcolor(GREEN);
     setcolor(WHITE);
     outtextxy(getmaxx() / 2, 128, pos_text);
 }
 
-void displaycardname(const Card_Deck& deck){
-	char card_text[80];
-	if (in_selection_range()) {
+void displaycardname(const Card_Deck& deck, int first_index, int last_index){
+char card_text[80];
+	if (first_index != last_index) {
+		sprintf(card_text, "Cards: %s ... %s", cardToString(deck[first_index]).c_str(), cardToString(deck[last_index]).c_str());
+	} else if (in_selection_range()) {
 		int selected_index = pos - 1;
 		sprintf(card_text, "Card: %s", cardToString(deck[selected_index]).c_str());
 	} else {
@@ -252,12 +270,12 @@ void displaycardname(const Card_Deck& deck){
 	outtextxy(getmaxx() / 2, 158, card_text);
 }
 
-void displayselection(bool card_selected, int i_index){
+void displayselection(bool card_selected, int s_index, int l_index, int i_index){
 	if (!in_selection_range()) {
 		return;
 	}
 
-	int x = CARD_X0 + (CARD_STEP + 1) * (pos - 1);
+	int x = CARD_X0 + (CARD_STEP + 1) * s_index;
 	int y = 194;
 	
 	setbkcolor(GREEN);
@@ -271,12 +289,17 @@ void displayselection(bool card_selected, int i_index){
 	} else {
 		settextjustify(LEFT_TEXT, TOP_TEXT);
 		outtextxy(x + 7, y, arrow);
+		if (s_index != l_index) {
+			int right_x = CARD_X0 + (CARD_STEP + 1) * l_index + CARD_STEP / 2;
+			settextjustify(CENTER_TEXT, TOP_TEXT);
+			outtextxy(right_x, y, arrow);
+		}
 	}
 	settextjustify(CENTER_TEXT, TOP_TEXT);	
 }
 
 void displaykeycontrol1(){
-	char key_controls[200] = "SPACE - Select/Insert card | S - Random Shuffle | R - Reset";
+	char key_controls[200] = "SPACE - Select/Insert | Q/E - Move selection | S - Random Shuffle | R - Reset";
 	settextjustify(LEFT_TEXT, TOP_TEXT);
 	outtextxy(20, 450, key_controls);
 }
@@ -287,9 +310,8 @@ void displaykeycontrol2(){
 	outtextxy(20, 470, key_controls);
 }
 
-
 void displaymousecontrol(){
-	char mouse_controls[200] = "LB - Select card | RB - Insert card";
+	char mouse_controls[200] = "LB - Select card | LSHIFT+LB - Select range | RB - Insert";
 	settextjustify(RIGHT_TEXT, TOP_TEXT);
 	outtextxy(getmaxx() - 20, 450, mouse_controls);
 }
